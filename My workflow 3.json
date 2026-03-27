@@ -1,0 +1,474 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -912,
+        -272
+      ],
+      "id": "01ffef4d-d8dd-44b1-9152-31d3ac5acbf9",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.content }}",
+                    "rightValue": "!pogoda",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "409e027a-7e5e-4eba-a2eb-86d9c2be2cbf"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "7e2305bb-6554-4d1e-8bac-80b0dafeb0a6",
+                    "leftValue": "={{ $json.content }}",
+                    "rightValue": "!mem",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6628d596-fa19-4df2-9c11-edb7ecbf16b6",
+                    "leftValue": "={{ $json.content }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        -288
+      ],
+      "id": "0f7fb781-9ce9-4f68-8bc7-27ff93b30a2e",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "96bf1d27-2a8b-4532-81da-b78ddda3809e",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -848,
+        -528
+      ],
+      "id": "00649f6d-ff77-4d09-a682-ca0a2054f6b1",
+      "name": "Webhook1",
+      "webhookId": "96bf1d27-2a8b-4532-81da-b78ddda3809e"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d382d819-d313-418b-a0e2-242407baedd4",
+              "leftValue": "={{ $json.content }}",
+              "rightValue": "!",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -528,
+        -272
+      ],
+      "id": "55b01f94-eba4-4bcd-9247-17cd166e7998",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "getAll",
+        "guildId": {
+          "__rl": true,
+          "value": "1483382576214315030",
+          "mode": "id"
+        },
+        "channelId": {
+          "__rl": true,
+          "value": "1483382577124610144",
+          "mode": "id"
+        },
+        "limit": 1,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        -704,
+        -272
+      ],
+      "id": "9598c442-b7e5-47ee-9f52-beca03b5846e",
+      "name": "Get many messages",
+      "webhookId": "ac97b7d8-1300-4b4b-8ca5-fbdad8e87e29",
+      "credentials": {
+        "discordBotApi": {
+          "id": "paCaI9L1ENvBST4v",
+          "name": "Discord Bot account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "cityName": "={{ $json.city }}",
+        "language": "pl"
+      },
+      "type": "n8n-nodes-base.openWeatherMap",
+      "typeVersion": 1,
+      "position": [
+        112,
+        -448
+      ],
+      "id": "8c2cfa1a-d65a-4ee9-ba68-c513e2e3787b",
+      "name": "OpenWeatherMap",
+      "credentials": {
+        "openWeatherMapApi": {
+          "id": "hF0q5APtIbf0odiY",
+          "name": "OpenWeatherMap account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "48c1d7c5-966c-4377-9efe-ead2b4fcd0f8",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "9549a9d2-d320-4105-bc5d-5786775e37ff",
+              "name": "main.temp",
+              "value": "={{ $json.main.temp }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        272,
+        -448
+      ],
+      "id": "6f2ed09a-ced4-4c3c-8a04-1ee4d1a73e8c",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "={{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        592,
+        -448
+      ],
+      "id": "155c8428-13bf-4e97-9823-b8415bb20288",
+      "name": "Discord3",
+      "webhookId": "b665de1b-9e0b-4feb-a63b-ec6159d61e52",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "dFEtOl9Kv2gUMkJE",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {json: {city: \"Leszno\"}},\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        -448
+      ],
+      "id": "ee75e900-b036-453c-a8d2-4632cc6ad981",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "\n\nreturn [\n  {\n    json: {\n      message: `${$input.first().json.name}: ${$input.first().json.main.temp}°C`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        -448
+      ],
+      "id": "8e1af93b-8eeb-4bf2-8f37-5175e0e75589",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const memes = $json[\"data\"][\"memes\"];\nconst randomIndex = Math.floor(Math.random()*memes.length);\nreturn [{json: {url: memes[randomIndex].url, name: memes[randomIndex].name}}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -272
+      ],
+      "id": "2067fac6-ec21-4eaa-8cb5-6b60167e5cce",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=image url {{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -272
+      ],
+      "id": "d0caf829-798a-4e76-9e85-a2e855fec0e8",
+      "name": "Discord4",
+      "webhookId": "b665de1b-9e0b-4feb-a63b-ec6159d61e52",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "dFEtOl9Kv2gUMkJE",
+          "name": "Discord Webhook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.imgflip.com/get_memes",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        0,
+        -272
+      ],
+      "id": "80d654fe-f6d4-4a78-aea2-966640385229",
+      "name": "HTTP Request1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook1": {
+      "main": [
+        []
+      ]
+    },
+    "Get many messages": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenWeatherMap": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "OpenWeatherMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Discord3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Discord4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "f7f9ab19-db25-4462-8002-f59994241bff",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4d76bf7e8fa443574d8f5f1a5166020ca93a75d5b4bfbfede13f3d74e8ec00cd"
+  },
+  "id": "53qT-vy7n122lSEjlR4nJ",
+  "tags": []
+}
